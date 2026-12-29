@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="light-se2: a rabbit seen from above">
+  <rect width="128" height="128" rx="22" fill="#103f8c"/>
+  <path d="M64 8v112M8 64h112" stroke="#8fbcff" stroke-width="1" stroke-dasharray="10 3 2 3" opacity=".6"/>
+  <g transform="translate(66.0 59.8) rotate(-35) scale(62)" fill="#103f8c" stroke="#fff" stroke-width=".055" stroke-linejoin="round">
+    <circle cx="-0.74" r="0.13"/>
+    <ellipse cx="-0.42" cy="0.3" rx="0.24" ry="0.1"/>
+    <ellipse cx="-0.42" cy="-0.3" rx="0.24" ry="0.1"/>
+    <ellipse cx="0.2" cy="0.2" rx="0.13" ry="0.07"/>
+    <ellipse cx="0.2" cy="-0.2" rx="0.13" ry="0.07"/>
+    <path d="M.24 0C.24 .2 .02 .25 -.2 .34C-.5 .42 -.74 .24 -.74 0C-.74 -.24 -.5 -.42 -.2 -.34C.02 -.25 .24 -.2 .24 0Z"/>
+    <path d="M.8 0C.8 .08 .7 .13 .6 .2C.46 .28 .22 .22 .2 0C.22 -.22 .46 -.28 .6 -.2C.7 -.13 .8 -.08 .8 0Z"/>
+    <path d="M.38 .05C.2 0 -.2 .06 -.36 .2C-.24 .3 .22 .26 .38 .15Z"/>
+    <path d="M.38 -.05C.2 0 -.2 -.06 -.36 -.2C-.24 -.3 .22 -.26 .38 -.15Z"/>
+    <circle fill="#fff" stroke="none" cx="0.57" cy="0.15" r="0.035"/>
+    <circle fill="#fff" stroke="none" cx="0.57" cy="-0.15" r="0.035"/>
+  </g>
+</svg>

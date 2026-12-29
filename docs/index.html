@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>light-se2 by hand</title>
+<meta name="description" content="Learn SE(2) and every function of light-se2 by dragging a rabbit around a blueprint.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a href="#cover" aria-label="light-se2, first slide"><img src="logo.svg" alt=""></a>
+  <button id="burger" popovertarget="menu" aria-label="All slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
+</header>
+<nav id="menu" popover aria-label="All slides"></nav>
+
+<main>
+  <section class="slide on" id="cover">
+    <div>
+      <h1>light-se2</h1>
+      <p class="lead">Moving around a flat floor, explained by a rabbit.</p>
+      <p>Each slide is one idea to drag and play with. Together they cover SE(2), the maths of position and direction, and every function of light-se2, a fast Python library written in Rust.</p>
+      <div class="controls"><a class="button" href="#pose">Start</a></div>
+    </div>
+    <div class="boards" data-demo="cover"></div>
+  </section>
+
+  <section class="slide" id="pose">
+    <div>
+      <h2>A pose is three numbers</h2>
+      <p class="lead">Where is the rabbit, and which way is it facing? Its x, its y and its angle θ are its <strong>pose</strong>.</p>
+      <p>Drag the rabbit to move it. Drag the small circle in front of its nose to turn it.</p>
+      <pre data-code="pose"></pre>
+      <p>Angles are in radians and grow to the left: 0 faces right, π/2 faces up.</p>
+    </div>
+    <div class="boards" data-demo="pose"></div>
+  </section>
+
+  <section class="slide" id="wrap">
+    <div>
+      <h2>A full turn changes nothing</h2>
+      <h3>wrap(angles)</h3>
+      <p>Turn a full circle and you face the same way again. <code>wrap</code> removes the extra turns, so each direction has one number, from −π up to π.</p>
+      <p>Turn the rabbit around more than once.</p>
+      <pre data-code="wrap"></pre>
+    </div>
+    <div class="boards" data-demo="wrap"></div>
+  </section>
+
+  <section class="slide" id="compose">
+    <div>
+      <h2>Moves can be chained</h2>
+      <p class="lead">A pose is also a move: “go there and turn this much”.</p>
+      <h3>compose(a, b)</h3>
+      <p>Make the move <strong>a</strong>, then <strong>b</strong> from where you are. The whole plot of b is laid down on rabbit a, so b’s “ahead” is where rabbit a is facing.</p>
+      <pre data-code="compose"></pre>
+      <div class="controls"><button id="swap">Swap to b, then a</button></div>
+      <p>The order matters: swap them and you end up somewhere else.</p>
+    </div>
+    <div class="boards sum" data-demo="compose"></div>
+  </section>
+
+  <section class="slide" id="inverse">
+    <div>
+      <h2>Every move can be undone</h2>
+      <h3>inverse(poses)</h3>
+      <p>The move that takes the rabbit back home. It is also how the rabbit sees the origin: so far ahead, so far to the left.</p>
+      <p class="formula">a⁻¹, with a a⁻¹ = no move at all</p>
+      <pre data-code="inverse"></pre>
+    </div>
+    <div class="boards" data-demo="inverse"></div>
+  </section>
+
+  <section class="slide" id="relative">
+    <div>
+      <h2>How b looks from a</h2>
+      <h3>relative(a, b)</h3>
+      <p>Pin the reference to rabbit <strong>a</strong>: it becomes the origin, facing right. Where is <strong>b</strong> now? How far ahead, how far to the left, and how much turned.</p>
+      <p class="formula">a⁻¹ b</p>
+      <pre data-code="relative"></pre>
+      <p>Drag a: in its own view it stays put and the floor moves. This is how the world looks to the rabbit.</p>
+    </div>
+    <div class="boards pair" data-demo="relative"></div>
+  </section>
+
+  <section class="slide" id="transform_points">
+    <div>
+      <h2>From its view to the floor</h2>
+      <p class="lead">The rabbit knows where things are around itself. Where are they on the floor?</p>
+      <h3>transform_points(poses, points)</h3>
+      <p>Turns “2 ahead, 1 to my left” into a place on the floor. It is the last slide in reverse.</p>
+      <p>Drag a carrot in either plot. Drag the rabbit and its carrots come along: what it sees stays the same.</p>
+      <p class="formula">R(θ) p + (x, y)</p>
+      <pre data-code="transform_points"></pre>
+    </div>
+    <div class="boards pair flip" data-demo="transform_points"></div>
+  </section>
+
+  <section class="slide" id="to_matrix">
+    <div>
+      <h2>The same pose, as a matrix</h2>
+      <h3>to_matrix(poses)<br>from_matrix(matrices)</h3>
+      <p>Many libraries store a pose as a 3×3 matrix. The shaded block is the rotation, and the white column is the position. <code>from_matrix</code> goes back.</p>
+      <div class="matrix" id="matrix" aria-label="3 by 3 matrix"></div>
+      <pre data-code="to_matrix"></pre>
+    </div>
+    <div class="boards" data-demo="to_matrix"></div>
+  </section>
+
+  <section class="slide" id="exp">
+    <div>
+      <h2>Hold a twist, draw an arc</h2>
+      <p class="lead">Until now the rabbit jumped from pose to pose. Real things move smoothly: they have a speed.</p>
+      <p>A <strong>twist</strong> is a speed and a turning, held still like a pedal and a steering wheel. It is always seen from the rabbit: forward, left, turning.</p>
+      <h3>exp(twists)</h3>
+      <p>Where do you end up after holding a twist for one second?</p>
+      <p>Drag the end of the arrow to change the speed, and the circle on the ring to change the turning.</p>
+      <pre data-code="exp"></pre>
+    </div>
+    <div class="boards pair flip" data-demo="exp"></div>
+  </section>
+
+  <section class="slide" id="hops">
+    <div>
+      <h2>An arc is infinitely many hops</h2>
+      <p class="lead">Why does holding a twist give that arc?</p>
+      <p>Cut the second into hops. In each one, go straight a little, then turn a little. For the rabbit, every hop is the same move, chained with <code>compose</code>.</p>
+      <p>One big hop misses the white rabbit. Smaller and smaller hops get closer to it.</p>
+      <p>With infinitely many hops you get exactly <code>exp</code>.</p>
+    </div>
+    <div class="boards" data-demo="hops">
+      <label>Hops <input type="range" id="hops-count" min="0" max="9" step="1" value="0"><output id="hops-out"></output></label>
+    </div>
+  </section>
+
+  <section class="slide" id="log">
+    <div>
+      <h2>Which twist takes me there?</h2>
+      <h3>log(poses)</h3>
+      <p>The question backwards. You know where you want to be in one second: which twist do you have to hold?</p>
+      <p>Drag or turn the white rabbit. The arc and the twist follow.</p>
+      <p><code>log</code> undoes <code>exp</code>, and <code>exp</code> undoes <code>log</code>.</p>
+      <pre data-code="log"></pre>
+    </div>
+    <div class="boards pair" data-demo="log"></div>
+  </section>
+
+  <section class="slide" id="interpolate">
+    <div>
+      <h2>Somewhere along the way</h2>
+      <h3>interpolate(a, b, t)</h3>
+      <p>The pose part of the way from a to b, along the arc between them. Use it to know where the rabbit was at any moment between two photos.</p>
+      <p>Slide the white rabbit along the arc.</p>
+      <p class="formula">a exp(t log(a⁻¹ b))</p>
+      <pre data-code="interpolate"></pre>
+    </div>
+    <div class="boards" data-demo="interpolate"></div>
+  </section>
+
+  <section class="slide" id="integrate">
+    <div>
+      <h2>Moves add up to a path</h2>
+      <p class="lead">A rabbit’s day is a long list of moves.</p>
+      <h3>integrate(start, twists)</h3>
+      <p>Plays twists one after another and returns every pose on the way. Here is the last one.</p>
+      <p>Drag moves into the strip, sideways to reorder, or out to remove them.</p>
+      <pre data-code="integrate"></pre>
+    </div>
+    <div class="boards" data-demo="integrate">
+      <div class="cards" id="palette" aria-label="Available moves"></div>
+      <div class="strip" id="strip" aria-label="Your moves"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="body_twists">
+    <div>
+      <h2>A path splits back into moves</h2>
+      <h3>body_twists(poses)</h3>
+      <p>The other direction: from the path back to the twist between each pair of neighbours. Give its result to <code>integrate</code> and you get the same path again.</p>
+      <p>Drag any rabbit and only the moves next to it change.</p>
+      <pre data-code="body_twists"></pre>
+    </div>
+    <div class="boards" data-demo="body_twists"></div>
+  </section>
+
+  <section class="slide" id="install">
+    <div>
+      <h2>One rabbit or a million</h2>
+      <p>Every function takes a single pose or a whole array of them, and broadcasts like NumPy.</p>
+      <p>Drag the outlined rabbit. Every rabbit makes the same move, each from its own place.</p>
+      <pre>pip install light-se2
+<span class="out"># or: uv add light-se2</span></pre>
+      <pre>poses = np.zeros((1_000_000, 3))
+se2.compose(poses, [1.0, 0.0, 0.5]).shape
+<span class="out"># (1000000, 3)</span></pre>
+      <p><a href="https://github.com/josubernal/light-se2">Code and benchmarks on GitHub</a></p>
+    </div>
+    <div class="boards" data-demo="crowd"></div>
+  </section>
+</main>
+<footer>
+  <button id="back">Back</button>
+  <span id="count" aria-live="polite"></span>
+  <button id="next">Next</button>
+</footer>
+<script src="se2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -6,7 +6,8 @@ thin crate on top.
 - [x] Core: `Se2`, `Twist`, `exp`, `log`, trajectories
 - [x] Python package on NumPy arrays (`light_se2`)
 - [x] Benchmark against NumPy, jaxlie, kornia, gtsam and spatialmath
-- [ ] Publish on PyPI (the name `light-se2` was free on 2026-12-29)
+- [x] Interactive slides on GitHub Pages (`docs/`)
+- [ ] Publish on PyPI
 - [ ] `safety` crate: speed limits, odometry, stop when the planner is late; pure logic, time passed in
 - [ ] Simulation with a fake planner, then a ROS 2 node
 

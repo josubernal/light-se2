@@ -1,7 +1,11 @@
+<img src="https://josubernal.github.io/light-se2/logo.svg" alt="light-se2 logo: a rabbit seen from above on a blueprint" width="120">
+
 # light-se2
 
 Fast batched SE(2) operations (planar poses and velocities) on NumPy arrays, with the maths in a
 small dependency-free Rust crate.
+
+**New to SE(2)? [Learn it with a rabbit](https://josubernal.github.io/light-se2/)**: interactive slides that explain every function.
 
 ```python
 import numpy as np
@@ -104,6 +108,7 @@ cargo test                                  # Rust tests
 cargo clippy --all-targets -- -D warnings   # Rust lint
 uv run ruff check --fix .                   # Python lint
 uv build                                    # wheel for Python >= 3.11 and sdist
+python3 -m http.server -d docs              # the slides, on http://localhost:8000
 ```
 
 ```
@@ -112,6 +117,7 @@ crates/light-se2-py/   NumPy kernels (PyO3)
 src/light_se2/         Python API
 tests/
 benchmarks/            comparison with other libraries (separate project)
+docs/                  interactive slides: plain HTML, CSS and JavaScript, served by GitHub Pages
 ```
 
 ## License
