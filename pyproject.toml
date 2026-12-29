@@ -7,7 +7,25 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26"]
-classifiers = ["Programming Language :: Rust", "Typing :: Typed"]
+authors = [{ name = "Josu Bernal" }]
+keywords = ["se2", "lie-group", "pose", "rigid-transform", "geometry", "robotics", "numpy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Tutorial = "https://josubernal.github.io/light-se2/"
+Repository = "https://github.com/josubernal/light-se2"
+Issues = "https://github.com/josubernal/light-se2/issues"
 
 [dependency-groups]
 dev = ["maturin>=1.9", "pytest>=8.0", "ruff>=0.6"]

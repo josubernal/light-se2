@@ -27,10 +27,11 @@ paths = se2.integrate(poses[-1], arcs)  # (1000, 21, 3)
 
 ## Install
 ```bash
-uv add git+https://github.com/josubernal/light-se2
+pip install light-se2    # or: uv add light-se2
 ```
-This compiles the Rust code, so it needs a stable [Rust toolchain](https://rustup.rs). The only
-dependency at run time is NumPy. Python 3.11 or newer.
+Ready-made packages for Linux, macOS and Windows; the only dependency is NumPy. Python 3.11 or newer.
+On other systems it is compiled during installation, which needs a stable
+[Rust toolchain](https://rustup.rs).
 
 ## Functions
 Poses are `(x, y, θ)` and twists `(v_x, v_y, ω)` in the body frame over one unit of time, both of
@@ -86,7 +87,7 @@ how many times as long as `light_se2` it takes:
 - Only one core was used. JAX and PyTorch can also use more cores or a GPU, which was not measured;
   `light_se2` cannot.
 
-All results, versions and the second comparison are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
+All results, versions and the second comparison are in [benchmarks/RESULTS.md](https://github.com/josubernal/light-se2/blob/main/benchmarks/RESULTS.md).
 
 The other libraries belong to a separate project in `benchmarks/`, with its own lock file and
 environment (1.6 GB), so installing `light-se2` never brings them in. To reproduce, in a clone:
@@ -119,6 +120,9 @@ tests/
 benchmarks/            comparison with other libraries (separate project)
 docs/                  interactive slides: plain HTML, CSS and JavaScript, served by GitHub Pages
 ```
+
+To release: raise the version in `pyproject.toml`, commit, and push a tag such as `v0.1.0`. GitHub
+builds and tests the packages and publishes them on PyPI (`.github/workflows/release.yml`).
 
 ## License
 MIT
