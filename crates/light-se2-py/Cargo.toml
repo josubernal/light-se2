@@ -1,0 +1,22 @@
+[package]
+name = "light-se2-py"
+version = "0.1.0"
+edition = "2024"
+description = "NumPy bindings of light-se2"
+license = "MIT"
+publish = false
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+# Nothing to test from Rust: tests/ covers the bindings from Python.
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+light-se2 = { path = "../light-se2" }
+numpy = "0.30"
+pyo3 = { version = "0.30", features = ["abi3-py311"] }

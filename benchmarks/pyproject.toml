@@ -1,0 +1,28 @@
+# A separate project: these libraries are only for the comparison and never reach light-se2 itself.
+[project]
+name = "light-se2-benchmarks"
+version = "0.0.0"
+description = "light-se2 compared with other SE(2) libraries"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "gtsam>=4.3",
+    "jax>=0.4.30",
+    "jaxlie>=1.5",
+    "kornia>=0.8",
+    "light-se2",
+    "numpy>=2.0",
+    "spatialmath-python>=1.1.14",
+    "torch>=2.5.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+light-se2 = { path = ".." }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

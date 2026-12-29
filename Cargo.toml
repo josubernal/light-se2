@@ -1,0 +1,7 @@
+[workspace]
+resolver = "3"
+members = ["crates/light-se2", "crates/light-se2-py"]
+
+# The only exception is `dispatch` in crates/light-se2/src/batch.rs.
+[workspace.lints.rust]
+unsafe_code = "deny"

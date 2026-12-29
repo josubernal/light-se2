@@ -1,0 +1,12 @@
+[package]
+name = "light-se2"
+version = "0.1.0"
+edition = "2024"
+description = "Small SE(2) core: planar poses, twists and batched operations"
+license = "MIT"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
