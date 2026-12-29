@@ -7,6 +7,8 @@ small dependency-free Rust crate.
 
 **New to SE(2)? [Learn it with a rabbit](https://josubernal.github.io/light-se2/)**: interactive slides that explain every function.
 
+<a href="https://josubernal.github.io/light-se2/"><img src="https://josubernal.github.io/light-se2/demo.gif" alt="Dragging a rabbit on the floor while its own view stays fixed, then hops bending into an arc" width="640"></a>
+
 ```python
 import numpy as np
 import light_se2 as se2
